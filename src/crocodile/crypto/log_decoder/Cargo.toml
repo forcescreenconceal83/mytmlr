@@ -1,0 +1,12 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "_rust_decoder"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "_rust_decoder"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.21.2", features = ["extension-module"] }

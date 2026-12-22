@@ -1,0 +1,91 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# uv
+.uv/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Data store (never commit market data)
+data/
+# Package reference data is code, not lake data.
+!/src/crocodile/core/markets/data/
+!/src/crocodile/equity/universal/data/
+!/src/crocodile/equity/universal/live/data/
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Secrets / env
+.env
+.env.*
+!.env.example
+
+# Swarm agents
+.agents/
+
+# Local databases / IPC files
+.custom_pools_ipc.json
+.custom_pools_ipc.json.lock
+.payments_db.json
+/studio-data/
+
+# Scratch scripts
+test_debug.py
+test_overflow_error.py
+test_verify.py
+verify_cli_robustness.py
+verify_sub1.py
+
+# Temporary folders
+tmp/
+tmp_pytest/
+tmp_pytest_cache/
+tmp_pytest_stress/
+tmp_test_run/
+
+# Test-run logs (never commit)
+test_failures.txt
+test_out.txt
+test_run_details.txt
+
+# Bug-hunt debug artefacts (GUI captures + temp verify scripts)
+window_shot_*.png
+tmp_verify_*.py
+tmp_verify_*.txt
+
+# AI agent workspace files
+docs/superpowers/
+docs/ralph/
+.ralph/
+
+# Per-PID IPC scratch files the equity e2e fixtures create beside themselves.
+# The fixture is being pointed at the system temp dir; this keeps a stale run
+# from landing in a commit in the meantime.
+tests/equity/e2e/.test_custom_pools_ipc_*
+
+# SDD controller workspace
+.superpowers/
+
+# Packaging & release artifacts
+*.exe
+*.spec
+SHA256SUMS.txt

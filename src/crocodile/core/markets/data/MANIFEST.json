@@ -1,0 +1,77 @@
+{
+  "as_of": "2026-11-08",
+  "files": {
+    "exchanges.csv": {
+      "curation": "scripts/markets_reference/curation.csv",
+      "curation_sha256": "a58a687d8f2f59d04825bcaa102458f5b94b0f8fe65515cd1c5a24d485854880",
+      "exchange_calendars_version": "4.13.2",
+      "excluded_without_mic": [
+        "Ethiopian Securities Exchange (ESX)",
+        "BVMAC regional market (Libreville, unverified) and Douala Stock Exchange (Cameroon)",
+        "Royal Securities Exchange of Bhutan (RSEB)",
+        "Yangon Stock Exchange (YSX)"
+      ],
+      "license": "Crocodile research matrix (this repository, Apache-2.0); weekend/close of library rows from exchange_calendars (Apache-2.0).",
+      "notes": "172 operating MICs from the research matrix, joined to the ISO 10383 snapshot. Weekend and close of the 68 rows with xcal_code come from exchange_calendars (XNAS->XNYS and XTSX->XTSE via the library alias table; XSHE, BJSE, XCNQ and XNGM via curated sibling codes, xcal:sibling); curated rows come from curation.csv; all other rows are SAT,SUN with weekend:unverified. Sanctioned rows follow sanctions.csv (default-closed). Quote scale 2 only for XJSE, XLON and XTAE.",
+      "retrieved": "2026-11-08",
+      "rows": 172,
+      "sha256": "13ff606c1a78238b8dbb8e3cf42fe61b2b01a23de10660ddc286de20c9f98c06",
+      "source": "docs/superpowers/research/data/market-matrix-2026-11-08.json",
+      "source_sha256_lf": "75d543d9f0165aed1194640aa92a27e8ffe56243a8c1b26592433064696078b8"
+    },
+    "grammar_google_finance.csv": {
+      "license": "Derived from the Crocodile research matrix (this repository, Apache-2.0); symbol spellings observed on Yahoo/Google pages, whose terms restrict automated use (spec 3.10a); not reviewed further here.",
+      "notes": "Rule: the google_finance_code the matrix records with HTTP 200 for each market, plus the NASDAQ and NYSE connector rows copied from the existing Google Finance connector, which were not re-probed.",
+      "retrieved": "2026-11-08",
+      "rows": 3,
+      "sha256": "0ff3d5ee49392126f3b926c9b874ab3d3b1baf0c02d7ae12593939f0130c88ab",
+      "source": "docs/superpowers/research/data/market-matrix-2026-11-08.json",
+      "source_sha256_lf": "75d543d9f0165aed1194640aa92a27e8ffe56243a8c1b26592433064696078b8"
+    },
+    "grammar_tradingview.csv": {
+      "license": "Exchange codes observed in TradingView scanner responses; TradingView terms not read (grey source, spec 0); codes are identifiers, no market data is shipped.",
+      "notes": "HSTC's measured codes are HNX (primary) and UPCOM (segment XHNX, demoted to 0) since the 2026-11-11 sweep; codes the sweep saw without an unambiguous MIC stay unmapped.",
+      "retrieved": "2026-11-08",
+      "rows": 87,
+      "sha256": "0f601f016755fa4b43dd1304d86721b65ee6362276447889c79bc8bd5eb4f160",
+      "source": "curated from tests/core/markets/fixtures/tradingview_probe/*.json (scanner responses 2026-11-08, and the 2026-11-11 market sweep for the rows added then)"
+    },
+    "grammar_yahoo_chart.csv": {
+      "license": "Derived from the Crocodile research matrix (this repository, Apache-2.0); symbol spellings observed on Yahoo/Google pages, whose terms restrict automated use (spec 3.10a); not reviewed further here.",
+      "notes": "Rule: one row per suffix in symbol_format whose example the matrix records with an HTTP 200 status (verified or status_only); listed and failed rows are skipped, US rows are unsuffixed with the us_class_dash rule, and .KQ is the segment XKOS of XKRX.",
+      "retrieved": "2026-11-08",
+      "rows": 55,
+      "sha256": "7f776719fc24249742a1ad34dae8f1c3619f55a5df67044d008a71891d502d9d",
+      "source": "docs/superpowers/research/data/market-matrix-2026-11-08.json",
+      "source_sha256_lf": "75d543d9f0165aed1194640aa92a27e8ffe56243a8c1b26592433064696078b8"
+    },
+    "iso10383_mic.csv": {
+      "last_update": "2026-10-26",
+      "license": "Freely published by the ISO 10383 registration authority on iso20022.org; shipped unmodified with attribution; publisher terms not reviewed in this task.",
+      "notes": "Verbatim, unmodified.",
+      "retrieved": "2026-11-08",
+      "rows": 2889,
+      "sha256": "09a0d07b7b8348147453a2d8b18bc6638e3c5b16f749462582c9b1edf0fd0e38",
+      "url": "https://www.iso20022.org/sites/default/files/ISO10383_MIC/ISO10383_MIC.csv"
+    },
+    "iso4217.csv": {
+      "license": "List one published by SIX as ISO 4217 maintenance agency; only code, minor unit and name derived; terms not reviewed in this task.",
+      "notes": "Derived from list one. Excluded the 13 codes with minor unit N.A.: XAG, XAU, XBA, XBB, XBC, XBD, XDR, XPD, XPT, XSU, XTS, XUA, XXX. Kept the 10 fund codes (IsFund=true) because they denominate real instruments: BOV, CHE, CHW, CLF, COU, MXV, USN, UYI, UYW, XAD. Withdrawn codes BGN, HRK, ZWL and SLL are absent because list one no longer carries them.",
+      "published": "2026-09-17",
+      "retrieved": "2026-11-08",
+      "rows": 165,
+      "sha256": "2f6c9df8d56c67f3a6c9e29c7af78e1f8ea05abbf6a63ff111391c8e15f3e568",
+      "source_sha256": "33139b438657d1cee116ba737807ea71d19d6de4b90f799a09c56f0cc6a1b0ff",
+      "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml"
+    },
+    "sanctions.csv": {
+      "license": "Curated from public sanctions programme pages; not legal advice.",
+      "notes": "Default-closed countries (spec 3.1). Not legal advice. Targeted programmes (VE, MM, SD, LY) are warned in exchanges.csv notes only.",
+      "retrieved": "2026-11-08",
+      "rows": 5,
+      "sha256": "6647b7ce248e66bfbda6b793672854bfc3a28bb3b68a363af34762c7807d4bff",
+      "source": "curated"
+    }
+  },
+  "generator": "scripts/build_markets_reference.py"
+}
